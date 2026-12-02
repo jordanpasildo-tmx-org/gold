@@ -1,0 +1,24 @@
+apiVersion: tekton.dev/v1
+kind: PipelineRun
+metadata:
+  generateName: gold-run-
+  labels:
+    app.kubernetes.io/name: gold
+    tekton.dev/pipeline: gold-pipeline
+spec:
+  pipelineRef:
+    name: gold-pipeline
+  params:
+    - name: git-url
+      value: "https://github.com/jordanpasildo-tmx-org/gold.git"
+    - name: git-revision
+      value: "main"
+  workspaces:
+    - name: shared-workspace
+      volumeClaimTemplate:
+        spec:
+          accessModes:
+            - ReadWriteOnce
+          resources:
+            requests:
+              storage: 2Gi
